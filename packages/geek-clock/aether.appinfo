@@ -1,0 +1,11 @@
+type=application
+id=org.geek.clock
+name=Geek Clock
+name.zh=极客时钟
+version=1.0.0
+mode=bytecode
+entry=code/app.abc
+category=Utility
+description=Seconds-since-open ticker (community bytecode app)
+description.zh=显示打开后经过秒数的极客小时钟（字节码应用）
+permissions=gui
