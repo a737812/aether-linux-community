@@ -24,7 +24,7 @@ jobs:
       - name: Build Aether toolchain (abcc, aet) from aether-linux
         run: |
           git clone --depth 1 https://github.com/a737812/aether-linux /tmp/aether-linux
-          make -C /tmp/aether-linux/system BUILD="$PWD/.tools" abcc aet
+          make -C /tmp/aether-linux/system BUILD="$PWD/.tools" "$PWD/.tools/abcc" "$PWD/.tools/aet"
 
       - name: Guard against prebuilt binaries in packages/
         run: |
