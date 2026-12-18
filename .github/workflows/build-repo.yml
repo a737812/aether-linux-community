@@ -32,7 +32,7 @@ jobs:
         run: |
           TOOLS="$PWD/.tools" MAIN_SRC=/tmp/aether-linux bash scripts/build-repo.sh
 
-      - name: Publish dist branch (flat repository: index.txt + *.axp)
+      - name: "Publish dist branch (flat repository: index.txt + *.axp)"
         run: |
           rm -rf .build .tools
           git config user.name "aether-bot"
