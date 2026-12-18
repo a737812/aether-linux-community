@@ -1,1 +1,1 @@
-geek-paint|application|1.0.0|Draw on an Aurora window with the mouse (community bytecode app)|geek-paint.axp|20c9eae705513b6773e2b510df7eacc9cf32488b03be16af731f4a16435829a4
+geek-paint|application|1.0.0|Draw on an Aurora window with the mouse (community bytecode app)|out/geek-paint.axp|20c9eae705513b6773e2b510df7eacc9cf32488b03be16af731f4a16435829a4

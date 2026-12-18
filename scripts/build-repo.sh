@@ -65,7 +65,7 @@ PY
   info="$tmp/aether.appinfo"
   ver=$(meta_of "$info" version); desc=$(meta_of "$info" description)
   sum=$(sha256sum "$pkg" | awk '{print $1}')
-  echo "$base|application|$ver|$desc|$(basename "$pkg")|$sum" >> "$ROOT/index.txt"
+  echo "$base|application|$ver|$desc|out/$(basename "$pkg")|$sum" >> "$ROOT/index.txt"
   rm -rf "$tmp"
 done
 sort -o "$ROOT/index.txt" "$ROOT/index.txt"
