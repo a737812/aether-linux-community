@@ -1,0 +1,53 @@
+name: PR check (package validation)
+
+on:
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+
+      - name: Install toolchain dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential zlib1g-dev python3
+
+      - name: Build Aether toolchain (abcc, aet) from aether-linux
+        run: |
+          git clone --depth 1 https://github.com/a737812/aether-linux /tmp/aether-linux
+          make -C /tmp/aether-linux/system BUILD="$PWD/.tools" abcc aet
+
+      - name: Guard against prebuilt binaries in packages/
+        run: |
+          if find packages -type f \( -name '*.axp' -o -name '*.asp' -o -name '*.abc' -o -name '*.oat' -o -name '*.elf' \) | grep -q .; then
+            echo "ERROR: prebuilt package/bytecode files are not allowed in packages/ (submit source only)"
+            exit 1
+          fi
+          if find packages -type f -not -name '*.png' -exec file {} + | grep -q 'ELF'; then
+            echo "ERROR: ELF binaries are not allowed in packages/ (submit source only)"
+            exit 1
+          fi
+          echo "no prebuilt artefacts found"
+
+      - name: Validate & build packages
+        run: |
+          TOOLS="$PWD/.tools" MAIN_SRC=/tmp/aether-linux bash scripts/build-repo.sh
+          {
+            echo "### Package validation passed"
+            echo "### index.txt"
+            echo '```'
+            cat index.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show built package sizes
+        run: ls -la out/

@@ -1,0 +1,35 @@
+/* geek-paint — community sample: draw with the mouse on an Aurora Desktop window.
+ * Aether-C source compiled to .abc by CI (abcc), packaged to .axp by aet. */
+int main() {
+  int fd = gui_open("Geek Paint", 460, 340);
+  if (fd < 0) {
+    print("geek-paint: no Aurora desktop found");
+    return 1;
+  }
+  gui_fill(fd, 0, 0, 460, 340, 0x0b1026);
+  gui_fill(fd, 0, 0, 460, 24, 0x1b2450);
+  gui_text(fd, 8, 4, 0x7df9ff, "Geek Paint  -  hold mouse button and drag");
+  gui_fill(fd, 8, 320, 60, 8, 0x7df9ff);
+  gui_fill(fd, 72, 320, 60, 8, 0x5b8cff);
+  gui_fill(fd, 136, 320, 60, 8, 0xb66bff);
+  gui_flush(fd);
+  int t = 0;
+  while (t < 40000) {
+    int ev = gui_poll(fd);
+    if (ev == 5) { break; }
+    if (ev == 1 && gui_evt_a(fd) == 27) { break; }
+    if (ev == 2) {
+      int x = gui_evt_a(fd);
+      int y = gui_evt_b(fd);
+      if (y > 24 && y < 312) {
+        gui_fill(fd, x - 5, y - 5, 10, 10, 0x7df9ff);
+        gui_fill(fd, x - 3, y - 3, 6, 6, 0x5b8cff);
+        gui_flush(fd);
+      }
+    }
+    sleep_ms(15);
+    t = t + 1;
+  }
+  gui_close(fd);
+  return 0;
+}

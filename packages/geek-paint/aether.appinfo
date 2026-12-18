@@ -1,0 +1,11 @@
+type=application
+id=org.geek.paint
+name=Geek Paint
+name.zh=极客画板
+version=1.0.0
+mode=bytecode
+entry=code/app.abc
+category=Graphics
+description=Draw on an Aurora window with the mouse (community bytecode app)
+description.zh=用鼠标在极光桌面窗口里画画的字节码应用
+permissions=gui

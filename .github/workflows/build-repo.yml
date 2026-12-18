@@ -1,0 +1,46 @@
+name: Build repository (merge)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'packages/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential zlib1g-dev python3
+
+      - name: Build Aether toolchain (abcc, aet) from aether-linux
+        run: |
+          git clone --depth 1 https://github.com/a737812/aether-linux /tmp/aether-linux
+          make -C /tmp/aether-linux/system BUILD="$PWD/.tools" abcc aet
+
+      - name: Build packages & regenerate index.txt
+        run: |
+          TOOLS="$PWD/.tools" MAIN_SRC=/tmp/aether-linux bash scripts/build-repo.sh
+
+      - name: Commit updated out/ and index.txt
+        run: |
+          rm -rf .build .tools
+          git config user.name "aether-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add out index.txt
+          if git diff --cached --quiet; then
+            echo "repository already up to date"
+          else
+            git commit -m "repo: rebuild packages and index.txt"
+            git push
+          fi
