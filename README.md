@@ -3,7 +3,7 @@
 Aether Linux 的**社区/极客包仓库**。任何人都可以提交自己的 `.axp` / `.asp` 源码包，经 GitHub PR + Actions 自动审核、构建后进入本仓库的远程源（`index.txt` + 包文件），所有 Aether Linux 用户都能 `aet install <name>` 拉到。
 
 - 远程源地址（已写入 Aether Linux 0.2.0 的默认配置之外，可手动添加）：
-  - `https://raw.githubusercontent.com/a737812/aether-linux-community/main`
+  - `https://raw.githubusercontent.com/a737812/aether-linux-community/dist`
   - `https://gitee.com/geeksy/aether-linux-community/raw/master`（镜像，待同步）
 
 ## 怎么用
@@ -19,7 +19,7 @@ aet install geek-paint
 
 或直接安装 URL：
 ```sh
-aet install https://raw.githubusercontent.com/a737812/aether-linux-community/main/out/geek-paint.axp
+aet install https://raw.githubusercontent.com/a737812/aether-linux-community/dist/geek-paint.axp
 ```
 
 ## 怎么贡献一个包
@@ -41,7 +41,7 @@ aet install https://raw.githubusercontent.com/a737812/aether-linux-community/mai
 
 ## 示例
 
-`packages/geek-paint` —— 一个用鼠标画画的 AetherRT 字节码 GUI 应用（`app.a` + `aether.appinfo`），已构建为 `out/geek-paint.axp` 并在 `index.txt` 中。
+`packages/geek-paint` —— 一个用鼠标画画的 AetherRT 字节码 GUI 应用（`app.a` + `aether.appinfo`），将在合并后发布到 `dist` 分支（`geek-paint.axp` + `index.txt`）。
 
 ## 许可
 

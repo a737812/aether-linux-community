@@ -43,7 +43,7 @@ packages/<name>/
 
 - CODEOWNERS 会自动请求 `@a737812` 评审；
 - 合并需要维护者 Approve；
-- 合并后 `build-repo.yml` 自动重建 `out/` 与 `index.txt` 并推送 `main`，随后所有用户 `aet update` 即可拉到你的包。
+- 合并后 `build-repo.yml` 自动重建包并发布到 `dist` 分支（`index.txt` + `*.axp` 平铺，远程源地址 `.../raw/dist`），随后所有用户 `aet update` 即可拉到你的包。Gitee 镜像同步 `dist` 内容。
 
 ## 语言与安全约定
 

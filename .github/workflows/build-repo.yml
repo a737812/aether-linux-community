@@ -32,15 +32,18 @@ jobs:
         run: |
           TOOLS="$PWD/.tools" MAIN_SRC=/tmp/aether-linux bash scripts/build-repo.sh
 
-      - name: Commit updated out/ and index.txt
+      - name: Publish dist branch (flat repository: index.txt + *.axp)
         run: |
           rm -rf .build .tools
           git config user.name "aether-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add out index.txt
-          if git diff --cached --quiet; then
-            echo "repository already up to date"
-          else
-            git commit -m "repo: rebuild packages and index.txt"
-            git push
-          fi
+          rm -rf /tmp/dist && mkdir -p /tmp/dist
+          cp out/*.axp index.txt /tmp/dist/
+          git checkout --orphan dist-publish
+          git rm -rf -q --cached . >/dev/null 2>&1 || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/dist/* .
+          git add -A
+          git commit -q -m "dist: publish packages $(date -u +%Y%m%d%H%M)"
+          git push --force origin HEAD:refs/heads/dist
+          echo "published to dist branch:"; cat index.txt
