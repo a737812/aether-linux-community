@@ -1,0 +1,2 @@
+geek-clock|application|1.0.0|Seconds-since-open ticker (community bytecode app)|geek-clock.axp|610a8610de9e7e3261bd74a0afb38bd30009427f9590202aefa9d47d8c29926a
+geek-paint|application|1.0.0|Draw on an Aurora window with the mouse (community bytecode app)|geek-paint.axp|20c9eae705513b6773e2b510df7eacc9cf32488b03be16af731f4a16435829a4
